@@ -172,7 +172,7 @@ export function SitePulseClient({
                       <div className="hidden h-16 w-20 shrink-0 overflow-hidden rounded-lg border bg-slate-100 sm:flex sm:items-center sm:justify-center">
                         {latestPhoto ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={`/api/site-photos/${latestPhoto.id}`} alt={proj.name} className="h-full w-full object-cover" />
+                          <img src={`/api/site-photos/${latestPhoto.id}`} alt={proj.name} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                         ) : (
                           <Building2 className="h-6 w-6 text-slate-400" />
                         )}
@@ -447,6 +447,8 @@ function ProjectSitePulseDetail({
                     <img
                       src={`/api/site-photos/${ph.id}`}
                       alt={ph.caption || ph.file_name}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform group-hover:scale-105"
                     />
                     <Badge variant="navy" className="absolute left-2 top-2 text-[10px]">
@@ -558,7 +560,7 @@ function ProjectSitePulseDetail({
                               className="h-20 w-24 overflow-hidden rounded-lg border bg-slate-100 cursor-pointer"
                             >
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={`/api/site-photos/${ph.id}`} alt={ph.caption || ph.file_name} className="h-full w-full object-cover" />
+                              <img src={`/api/site-photos/${ph.id}`} alt={ph.caption || ph.file_name} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                             </button>
                           ))}
                         </div>

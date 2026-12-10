@@ -93,6 +93,11 @@ export function AppShell({
   const [collapsed, setCollapsed] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [newOrgOpen, setNewOrgOpen] = React.useState(false);
+  const [pendingHref, setPendingHref] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    setPendingHref(null);
+  }, [pathname]);
 
   // Global search
   const [searchQuery, setSearchQuery] = React.useState("");
@@ -134,13 +139,18 @@ export function AppShell({
     return (
       <nav className="flex-1 space-y-0.5 px-2.5 py-3">
         {NAV_ITEMS.map((item) => {
-          const active = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`));
+          const targetPath = pendingHref ?? pathname;
+          const active = targetPath === item.href || (item.href !== "/dashboard" && targetPath.startsWith(`${item.href}/`));
           const Icon = item.icon;
           const link = (
             <Link
               key={item.href}
               href={item.href}
-              onClick={() => isMobile && setMobileOpen(false)}
+              prefetch={true}
+              onClick={() => {
+                if (pathname !== item.href) setPendingHref(item.href);
+                if (isMobile) setMobileOpen(false);
+              }}
               className={cn(
                 "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
                 active ? "bg-emerald-50 text-emerald-800" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900",

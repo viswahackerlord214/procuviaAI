@@ -30,6 +30,7 @@ export default async function SettingsPage() {
       aiConfigured={isAIConfigured()}
       aiProvider={ai.provider}
       aiModel={ai.model}
+      aiFallbackLabel={ai.fallback ? `${ai.fallback.provider} · ${ai.fallback.model}` : null}
     />
   );
 }

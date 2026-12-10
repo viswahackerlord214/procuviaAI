@@ -24,7 +24,9 @@ export default async function AuthenticatedLayout({ children }: { children: Reac
 
   const ai = aiConfig();
   const aiOk = isAIConfigured();
-  const aiLabel = aiOk ? `${ai.provider.toUpperCase()} · ${ai.model}` : "Deterministic mode (no API key)";
+  const aiLabel = aiOk
+    ? `${ai.provider.toUpperCase()} · ${ai.model}${ai.fallback ? ` (Fallback: ${ai.fallback.provider.toUpperCase()})` : ""}`
+    : "Deterministic mode (no API key)";
 
   return (
     <AppShell

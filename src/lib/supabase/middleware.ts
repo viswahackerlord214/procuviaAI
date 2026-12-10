@@ -47,8 +47,9 @@ export async function updateSession(request: NextRequest) {
   });
 
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
+  const user = session?.user ?? null;
 
   if (!user && !isPublic(pathname) && !pathname.startsWith("/api/")) {
     const u = request.nextUrl.clone();

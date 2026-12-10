@@ -27,7 +27,11 @@ export default async function CopilotPage({ searchParams }: { searchParams: Prom
       activeId={activeId}
       initialMessages={messages ?? []}
       aiConfigured={isAIConfigured()}
-      aiLabel={isAIConfigured() ? `${ai.provider.toUpperCase()} · ${ai.model}` : "Rule-based tool mode (no AI key)"}
+      aiLabel={
+        isAIConfigured()
+          ? `${ai.provider.toUpperCase()} · ${ai.model}${ai.fallback ? ` (+ ${ai.fallback.provider.toUpperCase()} fallback)` : ""}`
+          : "Rule-based tool mode (no AI key)"
+      }
     />
   );
 }

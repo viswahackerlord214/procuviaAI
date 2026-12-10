@@ -43,8 +43,9 @@ export const getOrgContext = cache(async (): Promise<OrgContext | null> => {
   if (!u) return null;
   const { supabase, user } = u;
 
-  const [{ data: memberRows, error: memberErr }, { data: existingProfile }] = await Promise.all([
+  const [{ data: memberRows, error: memberErr }, { data: orgRows, error: orgErr }, { data: existingProfile }] = await Promise.all([
     supabase.from("organization_members").select("organization_id, role").eq("user_id", user.id),
+    supabase.from("organizations").select("*"),
     supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
   ]);
 
@@ -72,16 +73,13 @@ export const getOrgContext = cache(async (): Promise<OrgContext | null> => {
     console.error("[getOrgContext] organization_members query failed:", memberErr.message);
     return null;
   }
-
-  const rawMembers = (memberRows ?? []) as { organization_id: string; role: AppRole }[];
-  if (rawMembers.length === 0) return null;
-
-  const orgIds = rawMembers.map((m) => m.organization_id);
-  const { data: orgRows, error: orgErr } = await supabase.from("organizations").select("*").in("id", orgIds);
   if (orgErr) {
     console.error("[getOrgContext] organizations query failed:", orgErr.message);
     return null;
   }
+
+  const rawMembers = (memberRows ?? []) as { organization_id: string; role: AppRole }[];
+  if (rawMembers.length === 0) return null;
 
   const orgMap = new Map(((orgRows ?? []) as Organization[]).map((o) => [o.id, o]));
   const memberships = rawMembers

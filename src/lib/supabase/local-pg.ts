@@ -130,8 +130,10 @@ interface LocalPgState {
 
 const globalForPg = globalThis as unknown as { __procuviaLocalPgPromise?: Promise<LocalPgState> };
 
+const BASE_LOCAL_DIR = process.env.VERCEL ? "/tmp/procuvia-local-data" : join(process.cwd(), ".local-data");
+
 async function initLocalPg(): Promise<LocalPgState> {
-  const dataDir = join(process.cwd(), ".local-data", "pgdata");
+  const dataDir = join(BASE_LOCAL_DIR, "pgdata");
   mkdirSync(dataDir, { recursive: true });
   const db = new PGlite(dataDir);
 
@@ -710,7 +712,7 @@ export function createLocalSupabaseClient(cookieAdapter: CookieAdapter, preResol
               await runAsAuthenticated(state, uid, async () => {
                 await state.db.query(`insert into storage.objects (bucket_id, name) values ($1, $2)`, [bucket, storagePath]);
               });
-              const fullPath = join(process.cwd(), ".local-data", "storage", bucket, storagePath);
+              const fullPath = join(BASE_LOCAL_DIR, "storage", bucket, storagePath);
               mkdirSync(dirname(fullPath), { recursive: true });
               writeFileSync(fullPath, Buffer.from(buffer));
               return { data: { path: storagePath }, error: null };
@@ -720,7 +722,7 @@ export function createLocalSupabaseClient(cookieAdapter: CookieAdapter, preResol
             }
           },
           async download(storagePath: string) {
-            const fullPath = join(process.cwd(), ".local-data", "storage", bucket, storagePath);
+            const fullPath = join(BASE_LOCAL_DIR, "storage", bucket, storagePath);
             if (!existsSync(fullPath)) return { data: null, error: { message: "File not found" } };
             const buf = readFileSync(fullPath);
             return { data: new Blob([buf]), error: null };
@@ -797,7 +799,7 @@ export function createLocalSupabaseClient(cookieAdapter: CookieAdapter, preResol
         return { error: null };
       },
 
-      async resetPasswordForEmail(_email: string) {
+      async resetPasswordForEmail() {
         return { data: {}, error: null };
       },
 
@@ -811,7 +813,7 @@ export function createLocalSupabaseClient(cookieAdapter: CookieAdapter, preResol
         return { data: { user: sessionUser }, error: null };
       },
 
-      async exchangeCodeForSession(_code: string) {
+      async exchangeCodeForSession() {
         return { data: {}, error: null };
       },
     },

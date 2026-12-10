@@ -17,21 +17,22 @@ export function SettingsClient({
   profile,
   role,
   isAdmin,
-  canWrite,
   members,
   aiConfigured,
   aiProvider,
   aiModel,
+  aiFallbackLabel,
 }: {
   org: Organization;
   profile: Profile | null;
   role: AppRole;
   isAdmin: boolean;
-  canWrite: boolean;
+  canWrite?: boolean;
   members: { id: string; user_id: string; role: AppRole; profile?: { full_name: string | null; email: string | null } | null }[];
   aiConfigured: boolean;
   aiProvider: string;
   aiModel: string;
+  aiFallbackLabel?: string | null;
 }) {
   const router = useRouter();
   const [orgForm, setOrgForm] = React.useState({
@@ -161,11 +162,15 @@ export function SettingsClient({
                 <Badge variant={aiConfigured ? "success" : "warning"}>{aiConfigured ? "Connected" : "Deterministic Mode"}</Badge>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-600">Provider / Model</span>
+                <span className="text-slate-600">Primary Model</span>
                 <span className="font-mono text-slate-900">{aiConfigured ? `${aiProvider} · ${aiModel}` : "None (configure in .env.local)"}</span>
               </div>
+              <div className="flex items-center justify-between">
+                <span className="text-slate-600">Fallback Model</span>
+                <span className="font-mono text-slate-900">{aiFallbackLabel || "None configured"}</span>
+              </div>
               <p className="pt-1 text-slate-500">
-                Supports Google Gemini (<code>GEMINI_API_KEY</code>), NVIDIA Nemotron (<code>NVIDIA_API_KEY</code>), or OpenAI (<code>OPENAI_API_KEY</code>).
+                Priority order: <strong>NVIDIA Nemotron</strong> (<code>NVIDIA_API_KEY</code>) as primary → automatic fallback to <strong>Google Gemini</strong> (<code>GEMINI_API_KEY</code>).
               </p>
             </CardContent>
           </Card>

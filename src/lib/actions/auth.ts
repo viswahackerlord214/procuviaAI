@@ -17,7 +17,7 @@ const credentials = z.object({
 async function origin() {
   const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host");
-  const proto = h.get("x-forwarded-proto") ?? "http";
+  const proto = h.get("x-forwarded-proto") ?? (host?.includes("localhost") ? "http" : "https");
   return host ? `${proto}://${host}` : env.siteUrl;
 }
 
