@@ -122,6 +122,7 @@ export async function transitionPurchaseOrderAction(poId: string, to: POStatus, 
     );
     await audit(ctx, `po.status_${to}`, "purchase_order", poId, { to, comment });
     revalidatePath("/purchase");
+    revalidatePath("/approvals");
     revalidatePath(`/purchase/orders/${poId}`);
     revalidatePath("/spendiq");
     return po;
@@ -359,6 +360,7 @@ export async function reviewInvoiceAction(invoiceId: string, decision: "approved
     );
     await audit(ctx, `invoice.${decision}`, "invoice", invoiceId, { notes });
     revalidatePath("/purchase");
+    revalidatePath("/approvals");
     revalidatePath(`/purchase/invoices/${invoiceId}`);
     return { ok: true };
   }, `Invoice marked as ${decision.replace(/_/g, " ")}`);

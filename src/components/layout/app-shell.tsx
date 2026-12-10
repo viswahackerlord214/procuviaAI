@@ -10,6 +10,7 @@ import {
   Building2,
   Camera,
   Check,
+  CheckSquare,
   ChevronDown,
   FileBarChart2,
   FileSpreadsheet,
@@ -53,6 +54,7 @@ import { signOutAction } from "@/lib/actions/auth";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
+  { href: "/approvals", label: "Approvals", icon: CheckSquare },
   { href: "/projects", label: "Projects", icon: FolderKanban },
   { href: "/sitepulse", label: "SitePulse", icon: Camera },
   { href: "/quotes", label: "Quote Intelligence", icon: FileSpreadsheet },

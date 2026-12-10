@@ -69,6 +69,7 @@ export async function uploadSitePhotosAction(formData: FormData) {
 
     await audit(ctx, "site_photos.uploaded", "project", projectId, { count: uploadedIds.length, work_category: workCategory });
     revalidatePath("/sitepulse");
+    revalidatePath("/approvals");
     revalidatePath(`/projects/${projectId}`);
     return { count: uploadedIds.length, photoIds: uploadedIds };
   }, "Site photograph(s) uploaded");
@@ -174,6 +175,7 @@ export async function reviewDailySiteReportAction(reportId: string, projectId: s
     );
     await audit(ctx, "daily_report.reviewed", "daily_site_report", reportId, { project_id: projectId });
     revalidatePath("/sitepulse");
+    revalidatePath("/approvals");
     revalidatePath(`/projects/${projectId}`);
     return { ok: true };
   }, "Report marked as reviewed");
@@ -194,6 +196,7 @@ export async function addDailyReportCommentAction(reportId: string, projectId: s
       "Add report comment",
     );
     revalidatePath("/sitepulse");
+    revalidatePath("/approvals");
     revalidatePath(`/projects/${projectId}`);
     return { ok: true };
   }, "Comment added");

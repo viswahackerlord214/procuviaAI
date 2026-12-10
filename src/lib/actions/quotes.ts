@@ -371,6 +371,7 @@ export async function decideQuotationAction(input: {
 
     await audit(ctx, `quotation.${input.action}`, "quotation", input.quotationId, { session_id: input.sessionId, comment: input.comment });
     revalidatePath("/quotes");
+    revalidatePath("/approvals");
     revalidatePath(`/quotes/${input.sessionId}`);
     return { ok: true };
   }, "Decision recorded");
