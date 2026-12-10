@@ -34,8 +34,9 @@ export function NewSessionButton({ projects = [] }: { projects?: { id: string; n
         toast.error(res.error);
         return;
       }
-      toast.success("Session created");
+      toast.success("Comparison created");
       setOpen(false);
+      router.refresh();
       router.push(`/quotes/${res.data.id}`);
     } finally {
       setBusy(false);
