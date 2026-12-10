@@ -4,6 +4,8 @@
 
 Procuvia AI is a multi-tenant, project-centric AI procurement intelligence, construction site management, and spend analytics SaaS platform built with Next.js 15, TypeScript, Tailwind CSS, Supabase (PostgreSQL + Auth + Storage + RLS), Recharts, and a resilient OpenAI-compatible AI Execution Harness (**NVIDIA Nemotron** primary with automatic **Google Gemini** fallback).
 
+Demo Video of Application Link: https://drive.google.com/drive/folders/1ZN2vPHegfeQSD9_JlrG1bvH9bS83CZfy?usp=sharing
+
 ## Modules
 
 1. **Projects (Project-Wise Procurement)** — Create construction and engineering projects with approved budgets, project-specific procurement requests, isolated financial tracking, and project-level member access control.
