@@ -46,7 +46,7 @@ export function NewSessionButton({ projects = [] }: { projects?: { id: string; n
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button size="sm">
-          <Plus className="h-4 w-4" /> New Comparison Session
+          <Plus className="h-4 w-4" /> New Comparison
         </Button>
       </DialogTrigger>
       <DialogContent size="md">

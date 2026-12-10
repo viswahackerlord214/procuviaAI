@@ -145,6 +145,7 @@ export async function addManualQuotationAction(input: z.infer<typeof manualQuota
 
     unwrap(await ctx.supabase.from("quotation_items").insert(itemRows), "Insert quotation items");
     await audit(ctx, "quotation.added", "quotation", quote.id, { session_id: data.session_id, supplier: data.supplier_name_raw });
+    revalidatePath("/quotes");
     revalidatePath(`/quotes/${data.session_id}`);
     return quote;
   }, "Quotation added");
@@ -261,6 +262,7 @@ export async function uploadQuotationFileAction(sessionId: string, formData: For
       .eq("id", doc.id);
 
     await audit(ctx, "quotation.uploaded", "quotation", quote.id, { file: file.name, method: extraction.method });
+    revalidatePath("/quotes");
     revalidatePath(`/quotes/${sessionId}`);
     return { quotationId: quote.id, method: extraction.method, needsReview: extraction.needsReview };
   }, "Quotation uploaded and extracted");
@@ -322,6 +324,7 @@ export async function runComparisonAnalysisAction(sessionId: string, weights: Cr
 
     await ctx.supabase.from("comparison_sessions").update({ status: "ready" }).eq("id", sessionId);
     await audit(ctx, "session.analyzed", "comparison_session", sessionId, { generated_by: rec.generatedBy });
+    revalidatePath("/quotes");
     revalidatePath(`/quotes/${sessionId}`);
     return saved;
   }, "Comparison analysis complete");
@@ -367,6 +370,7 @@ export async function decideQuotationAction(input: {
     }
 
     await audit(ctx, `quotation.${input.action}`, "quotation", input.quotationId, { session_id: input.sessionId, comment: input.comment });
+    revalidatePath("/quotes");
     revalidatePath(`/quotes/${input.sessionId}`);
     return { ok: true };
   }, "Decision recorded");

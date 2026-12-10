@@ -146,13 +146,22 @@ export async function sendCopilotMessageAction(conversationId: string, content: 
         return data ?? [];
       }
       if (name === "get_recent_quotations") {
-        const { data } = await ctx.supabase
-          .from("comparison_sessions")
-          .select("id, title, status, quotations(id, supplier_name_raw, total_amount, delivery_days, payment_terms, status)")
-          .eq("organization_id", ctx.org.id)
-          .order("created_at", { ascending: false })
-          .limit(5);
-        return data ?? [];
+        const [{ data: sessions }, { data: quotes }] = await Promise.all([
+          ctx.supabase
+            .from("comparison_sessions")
+            .select("id, title, status")
+            .eq("organization_id", ctx.org.id)
+            .order("created_at", { ascending: false })
+            .limit(5),
+          ctx.supabase
+            .from("quotations")
+            .select("id, session_id, supplier_name_raw, total_amount, delivery_days, payment_terms, status")
+            .eq("organization_id", ctx.org.id),
+        ]);
+        return (sessions ?? []).map((s: { id: string; title: string; status: string }) => ({
+          ...s,
+          quotations: (quotes ?? []).filter((q: { session_id: string | null }) => q.session_id === s.id),
+        }));
       }
       return { error: `Unknown tool: ${name}` };
     };
