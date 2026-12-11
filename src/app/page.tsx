@@ -3,10 +3,8 @@ import { ArrowRight, BarChart3, Bot, CheckCircle2, FileSpreadsheet, ShieldCheck,
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { getUser } from "@/lib/auth/context";
-import { isSupabaseConfigured } from "@/lib/env";
 
 export default async function HomePage() {
-  const cloudConfigured = isSupabaseConfigured();
   const session = await getUser();
 
   return (
@@ -15,9 +13,6 @@ export default async function HomePage() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <Logo />
           <div className="flex items-center gap-3">
-            <Button asChild variant="ghost" size="sm">
-              <Link href="/setup">{cloudConfigured ? "Cloud Status" : "Setup / Cloud"}</Link>
-            </Button>
             {session ? (
               <Button asChild size="sm">
                 <Link href="/dashboard">
